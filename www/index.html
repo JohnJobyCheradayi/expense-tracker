@@ -1,0 +1,3230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#003366" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Kotak811 Tracker</title>
+  <style>
+    :root {
+      --navy: #003366;
+      --navy-deep: #002145;
+      --navy-soft: #EBF1F8;
+      --crimson: #ED1C24;
+      --crimson-dark: #C8161D;
+      --crimson-soft: #FDF0F1;
+      --emerald: #0B7F4E;
+      --emerald-soft: #EAF7F1;
+      --amber: #C96A04;
+      --amber-soft: #FEF5E7;
+      --bg: #F3F5F8;
+      --surface: #FFFFFF;
+      --surface-subtle: #F8FAFC;
+      --border: #E2E7EF;
+      --text: #102033;
+      --text-muted: #5A6B7F;
+      --text-light: #7E8E9F;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 1px 3px rgba(0, 33, 69, 0.06), 0 1px 2px rgba(0, 33, 69, 0.04);
+      --shadow-float: 0 8px 20px rgba(237, 28, 36, 0.28), 0 2px 6px rgba(0, 0, 0, 0.14);
+      --shadow-sheet: 0 -8px 32px rgba(0, 22, 48, 0.18);
+      --header-h: 52px;
+      --nav-h: 60px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--navy);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.015em;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding-top: var(--safe-top);
+      box-shadow: 0 2px 8px rgba(0, 22, 48, 0.16);
+    }
+
+    .topbar-inner {
+      height: var(--header-h);
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-811 {
+      color: #FF6B70;
+      font-weight: 800;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .desktop-nav button {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .desktop-nav button:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+
+    .desktop-nav button.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .topbar-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--crimson);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .topbar-action:hover {
+      background: var(--crimson-dark);
+    }
+
+    .topbar-action:active {
+      transform: scale(0.97);
+    }
+
+    /* Main Layout */
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 16px calc(var(--nav-h) + var(--safe-bottom) + 88px);
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .text-btn {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .text-btn:hover {
+      background: var(--navy-soft);
+    }
+
+    /* Hero Account Balance Card */
+    .balance-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #003366 0%, #002145 72%, #0A2E57 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 33, 69, 0.22);
+    }
+
+    .balance-card::after {
+      content: "";
+      position: absolute;
+      right: -46px;
+      top: -54px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(237, 28, 36, 0.28) 0%, rgba(237, 28, 36, 0) 72%);
+      pointer-events: none;
+    }
+
+    .balance-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .balance-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 0.01em;
+    }
+
+    .balance-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn-dark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.15s ease;
+    }
+
+    .icon-btn-dark:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .edit-bal-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .edit-bal-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .balance-amount {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(28px, 6.5vw, 38px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 4px 0 6px;
+      color: #FFFFFF;
+    }
+
+    .balance-meta {
+      position: relative;
+      z-index: 1;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.74);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .balance-stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .bal-stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.76);
+      margin-bottom: 3px;
+    }
+
+    .bal-stat-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .bal-stat-val.debit {
+      color: #FFADB0;
+    }
+
+    .bal-stat-val.credit {
+      color: #8AF0BE;
+    }
+
+    /* Snapshot Strip */
+    .snapshot-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .snapshot-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .snapshot-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .snapshot-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .snapshot-val.debit { color: var(--crimson-dark); }
+    .snapshot-val.credit { color: var(--emerald); }
+    .snapshot-val.navy { color: var(--navy); }
+
+    /* Limit Gauges */
+    .gauge-block + .gauge-block {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .gauge-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .gauge-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .gauge-status {
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .gauge-status.ok { color: var(--navy); }
+    .gauge-status.warn { color: var(--amber); }
+    .gauge-status.over { color: var(--crimson-dark); }
+
+    .gauge-track {
+      height: 10px;
+      width: 100%;
+      border-radius: 999px;
+      background: #E7ECF2;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gauge-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+      transform-origin: left center;
+    }
+
+    .gauge-fill.ok { background: var(--navy); }
+    .gauge-fill.warn { background: var(--amber); }
+    .gauge-fill.over { background: var(--crimson); }
+
+    .gauge-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .gauge-meta strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* SMS Quick Parser Card */
+    .sms-textarea {
+      width: 100%;
+      min-height: 82px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    .sms-textarea:focus {
+      background: #FFFFFF;
+      border-color: var(--navy);
+      outline: none;
+    }
+
+    .sms-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sample-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .sample-label {
+      font-size: 11px;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .sample-btn {
+      min-height: 30px;
+      padding: 0 9px;
+      border-radius: 6px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    .sample-btn:hover {
+      background: #DCE6F2;
+    }
+
+    .parse-preview {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .parse-preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .parse-preview-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .parse-amount {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .parse-amount.debit { color: var(--crimson-dark); }
+    .parse-amount.credit { color: var(--emerald); }
+
+    .parse-note {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .parse-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .parse-bal-sync {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .parse-bal-sync input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--navy);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-deep);
+    }
+
+    .btn-crimson {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .btn-crimson:hover {
+      background: var(--crimson-dark);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--navy-soft);
+      border-color: #C7D3E3;
+    }
+
+    .btn-danger-outline {
+      background: #FFFFFF;
+      color: var(--crimson-dark);
+      border: 1px solid #F2C4C6;
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--crimson-soft);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Passbook & Filter Controls */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: #E9EEF4;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .segmented button.active {
+      background: #FFFFFF;
+      color: var(--navy);
+      box-shadow: 0 1px 2px rgba(0, 22, 48, 0.08);
+    }
+
+    .segmented button.active.debit-tab {
+      color: var(--crimson-dark);
+    }
+
+    .segmented button.active.credit-tab {
+      color: var(--emerald);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 180px;
+      max-width: 280px;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px 0 36px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      font-size: 13.5px;
+    }
+
+    .search-box input:focus {
+      background: #FFFFFF;
+      border-color: var(--navy);
+      outline: none;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      pointer-events: none;
+      display: flex;
+    }
+
+    /* Day-by-Day Groups */
+    .day-group + .day-group {
+      margin-top: 16px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .day-header {
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .day-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .day-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .day-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-left: 6px;
+    }
+
+    .day-closing {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .day-closing strong {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .day-totals {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .day-total-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .day-total-item strong.debit { color: var(--crimson-dark); font-weight: 700; }
+    .day-total-item strong.credit { color: var(--emerald); font-weight: 700; }
+
+    .txn-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      text-align: left;
+      min-height: 60px;
+      border-bottom: 1px solid #EEF2F6;
+      transition: background 0.12s ease;
+    }
+
+    .txn-row:last-child {
+      border-bottom: none;
+    }
+
+    .txn-row:hover {
+      background: #F8FAFC;
+    }
+
+    .txn-row:active {
+      background: #EFF4F9;
+    }
+
+    .txn-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .txn-avatar.debit {
+      background: var(--crimson-soft);
+      color: var(--crimson-dark);
+    }
+
+    .txn-avatar.credit {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .txn-main {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .txn-note {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .txn-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .txn-amount-wrap {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .txn-amount {
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .txn-amount.debit { color: var(--crimson-dark); }
+    .txn-amount.credit { color: var(--emerald); }
+
+    .txn-type-label {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 1px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 10px 0 4px;
+    }
+
+    .empty-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .form-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      height: 46px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #FFFFFF;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .form-input.amount-input {
+      font-size: 22px;
+      font-weight: 800;
+      padding-left: 34px;
+      height: 52px;
+    }
+
+    .amount-input-wrap {
+      position: relative;
+    }
+
+    .rupee-prefix {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      pointer-events: none;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--navy);
+      outline: none;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .type-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .type-btn {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .type-btn.active.debit {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: var(--crimson-dark);
+    }
+
+    .type-btn.active.credit {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    /* Two-column settings/backup grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .backup-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .backup-stat {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .backup-stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .backup-stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .file-input-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .import-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Floating Action Button */
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 16px);
+      z-index: 45;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--crimson);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-float);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .fab:hover {
+      background: var(--crimson-dark);
+      transform: scale(1.04);
+    }
+
+    .fab:active {
+      transform: scale(0.95);
+    }
+
+    /* Mobile Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .bottom-nav-inner {
+      height: var(--nav-h);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .bottom-nav button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      min-height: 48px;
+      position: relative;
+      transition: color 0.15s ease;
+    }
+
+    .bottom-nav button.active {
+      color: var(--navy);
+    }
+
+    .bottom-nav button.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24%;
+      right: 24%;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: var(--crimson);
+    }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 22, 48, 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 22px 22px 0 0;
+      box-shadow: var(--shadow-sheet);
+      padding: 10px 18px calc(22px + var(--safe-bottom));
+      animation: sheetUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(28px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: #D1D9E4;
+      margin: 2px auto 12px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .close-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      background: #E9EEF4;
+      color: var(--text);
+    }
+
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #EDF1F6;
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 16px;
+    }
+
+    .modal-tabs button {
+      min-height: 38px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .modal-tabs button.active {
+      background: #FFFFFF;
+      color: var(--navy);
+      box-shadow: 0 1px 2px rgba(0, 22, 48, 0.08);
+    }
+
+    .sheet-footer {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 20px);
+      transform: translateX(-50%) translateY(14px);
+      z-index: 80;
+      background: #102033;
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: calc(100vw - 32px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.error {
+      background: var(--crimson-dark);
+    }
+
+    .toast.success {
+      background: var(--emerald);
+    }
+
+    /* Summary Breakdown Bars (Limits tab) */
+    .cat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #EEF2F6;
+    }
+
+    .cat-row:last-child {
+      border-bottom: none;
+    }
+
+    .cat-info {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .cat-name-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .cat-bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #EDF1F6;
+      overflow: hidden;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--navy);
+    }
+
+    /* Desktop Responsive Layout */
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+
+      .sheet {
+        border-radius: 20px;
+        padding: 18px 22px 22px;
+      }
+
+      .sheet-handle {
+        display: none;
+      }
+
+      .btn-grid.cols-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav {
+        display: flex;
+      }
+
+      .bottom-nav {
+        display: none;
+      }
+
+      .shell {
+        padding: 24px 24px 64px;
+      }
+
+      .home-grid {
+        grid-template-columns: 410px minmax(0, 1fr);
+        align-items: start;
+        gap: 20px;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: 20px;
+      }
+
+      .fab {
+        right: 28px;
+        bottom: 28px;
+      }
+
+      .toast {
+        bottom: 28px;
+      }
+
+      .day-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .day-header-top {
+        gap: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top App Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="Kotak811 Tracker">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M5 17C5 13 8.5 9.5 12 12C15.5 14.5 19 11 19 7" stroke="#ED1C24" stroke-width="3" stroke-linecap="round"/>
+            <path d="M5 7C5 11 8.5 14.5 12 12C15.5 9.5 19 13 19 17" stroke="#003366" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Kotak<span class="brand-811">811</span></span>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button type="button" data-nav="home" class="active">Overview</button>
+        <button type="button" data-nav="passbook">Passbook</button>
+        <button type="button" data-nav="limits">Limits</button>
+        <button type="button" data-nav="backup">Backup</button>
+      </nav>
+
+      <button type="button" class="topbar-action" id="topAddBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span>Add Entry</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- OVERVIEW / HOME VIEW -->
+    <section id="view-home" class="view active" aria-label="Overview">
+      <div class="home-grid">
+        <div class="stack">
+          <!-- Hero Account Balance Card -->
+          <div class="balance-card">
+            <div class="balance-top">
+              <span class="balance-label">Amount in Account Today</span>
+              <div class="balance-controls">
+                <button type="button" class="icon-btn-dark" id="toggleEyeBtn" aria-label="Hide or show account balance" title="Hide or show balance"></button>
+                <button type="button" class="edit-bal-btn" id="openBalanceModalBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+                  </svg>
+                  <span>Edit</span>
+                </button>
+              </div>
+            </div>
+            <div class="balance-amount tabular" id="heroBalance">₹0</div>
+            <div class="balance-meta" id="heroDateMeta">Savings Account · Offline Passbook</div>
+            <div class="balance-stats">
+              <div>
+                <div class="bal-stat-label">Spent Today</div>
+                <div class="bal-stat-val debit tabular" id="heroSpentToday">- ₹0</div>
+              </div>
+              <div>
+                <div class="bal-stat-label">Credited Today</div>
+                <div class="bal-stat-val credit tabular" id="heroCreditedToday">+ ₹0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Today Snapshot -->
+          <div class="snapshot-row" aria-label="Today's snapshot">
+            <div class="snapshot-cell">
+              <div class="snapshot-label">Account Today</div>
+              <div class="snapshot-val navy tabular" id="snapAccount">₹0</div>
+            </div>
+            <div class="snapshot-cell">
+              <div class="snapshot-label">Spent Today</div>
+              <div class="snapshot-val debit tabular" id="snapSpent">- ₹0</div>
+            </div>
+            <div class="snapshot-cell">
+              <div class="snapshot-label">Credited Today</div>
+              <div class="snapshot-val credit tabular" id="snapCredited">+ ₹0</div>
+            </div>
+          </div>
+
+          <!-- Daily & Monthly Limit Gauges -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Spending Limits</h2>
+                <p class="card-subtitle">Turns amber at 80% and crimson above 100%</p>
+              </div>
+              <button type="button" class="text-btn" id="homeEditLimitsBtn">Set Limits</button>
+            </div>
+            <div id="homeGauges"></div>
+          </div>
+
+          <!-- Paste Bank SMS / UPI Auto-Parser Card -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Paste Bank SMS / UPI Text</h2>
+                <p class="card-subtitle">Extracts ₹ amount, Debit or Credit, merchant &amp; balance offline</p>
+              </div>
+            </div>
+            <textarea id="inlineSmsInput" class="sms-textarea" placeholder="Paste alert text e.g. Rs.450.00 debited from A/c XX4811 to VPA swiggy@icici on 18-12-26. Avl Bal Rs.42,050.00"></textarea>
+            <div class="sample-row">
+              <span class="sample-label">Try sample:</span>
+              <button type="button" class="sample-btn" data-sample="debit">Debit SMS</button>
+              <button type="button" class="sample-btn" data-sample="credit">Credit SMS</button>
+              <button type="button" class="sample-btn" data-sample="upi">UPI Paid</button>
+            </div>
+            <div id="inlineParsePreview"></div>
+            <div class="sms-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="inlineClearSmsBtn">Clear</button>
+              <button type="button" class="btn btn-primary btn-sm" id="inlineLogSmsBtn">Parse &amp; Log</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column on Desktop: Live Day-by-Day Passbook -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Day-by-Day Passbook</h2>
+              <p class="card-subtitle" id="homePassbookSub">Recent entries grouped by date</p>
+            </div>
+            <button type="button" class="text-btn" data-nav-jump="passbook">Full Passbook</button>
+          </div>
+          <div class="filter-bar">
+            <div class="segmented" role="tablist" aria-label="Filter transactions">
+              <button type="button" class="active" data-filter="all" data-scope="home">All</button>
+              <button type="button" class="debit-tab" data-filter="debit" data-scope="home">Debited (-)</button>
+              <button type="button" class="credit-tab" data-filter="credit" data-scope="home">Credited (+)</button>
+            </div>
+          </div>
+          <div id="homePassbookList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL PASSBOOK VIEW -->
+    <section id="view-passbook" class="view" aria-label="Day-by-Day Passbook">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Day-by-Day Passbook</h2>
+            <p class="card-subtitle" id="fullPassbookSummary">All transactions grouped by date</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="passbookExportCsvBtn">Export CSV</button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="segmented" role="tablist" aria-label="Filter passbook transactions">
+            <button type="button" class="active" data-filter="all" data-scope="full">All</button>
+            <button type="button" class="debit-tab" data-filter="debit" data-scope="full">Debited (-)</button>
+            <button type="button" class="credit-tab" data-filter="credit" data-scope="full">Credited (+)</button>
+          </div>
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+              </svg>
+            </span>
+            <input type="search" id="passbookSearch" placeholder="Search merchant, note, category" aria-label="Search transactions" />
+          </div>
+        </div>
+
+        <div id="fullPassbookList"></div>
+      </div>
+    </section>
+
+    <!-- LIMITS & BALANCE VIEW -->
+    <section id="view-limits" class="view" aria-label="Account Balance and Spending Limits">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Balance &amp; Limit Controls</h2>
+              <p class="card-subtitle">Update your Kotak811 balance and daily/monthly caps</p>
+            </div>
+          </div>
+          <form id="limitsForm">
+            <div class="form-group">
+              <label class="form-label" for="cfgBalance">Current Account Balance (₹)</label>
+              <div class="amount-input-wrap">
+                <span class="rupee-prefix">₹</span>
+                <input type="number" step="0.01" id="cfgBalance" class="form-input amount-input tabular" required />
+              </div>
+              <p class="form-hint">Passbook closing balances reconcile backwards from this amount.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgDailyLimit">Daily Spending Limit (₹)</label>
+              <div class="amount-input-wrap">
+                <span class="rupee-prefix">₹</span>
+                <input type="number" step="1" min="1" id="cfgDailyLimit" class="form-input amount-input tabular" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgMonthlyLimit">Monthly Spending Limit (₹)</label>
+              <div class="amount-input-wrap">
+                <span class="rupee-prefix">₹</span>
+                <input type="number" step="1" min="1" id="cfgMonthlyLimit" class="form-input amount-input tabular" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Save Balance &amp; Limits</button>
+          </form>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Live Limit Gauges</h2>
+                <p class="card-subtitle">Daily and monthly utilization</p>
+              </div>
+            </div>
+            <div id="limitsViewGauges"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">This Month by Category</h2>
+                <p class="card-subtitle" id="categoryMonthLabel">Debit spending breakdown</p>
+              </div>
+            </div>
+            <div id="categoryBreakdown"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACKUP & DATA VIEW -->
+    <section id="view-backup" class="view" aria-label="Offline Storage and Backup">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Offline Storage &amp; Backup</h2>
+              <p class="card-subtitle">All records are saved locally on this device with zero internet required</p>
+            </div>
+          </div>
+
+          <div class="backup-stat-grid">
+            <div class="backup-stat">
+              <div class="backup-stat-label">Entries</div>
+              <div class="backup-stat-val tabular" id="bkpTxnCount">0</div>
+            </div>
+            <div class="backup-stat">
+              <div class="backup-stat-label">Size</div>
+              <div class="backup-stat-val tabular" id="bkpSize">0 KB</div>
+            </div>
+            <div class="backup-stat">
+              <div class="backup-stat-label">Days</div>
+              <div class="backup-stat-val tabular" id="bkpDaysCount">0</div>
+            </div>
+          </div>
+
+          <div class="btn-grid cols-2">
+            <button type="button" class="btn btn-primary" id="exportJsonBtn">Export Backup (JSON)</button>
+            <button type="button" class="btn btn-outline" id="importJsonBtn">Import Backup</button>
+          </div>
+          <input type="file" id="importFileInput" class="file-input-hidden" accept=".json,application/json" />
+
+          <div class="btn-grid cols-2" style="margin-top: 10px;">
+            <button type="button" class="btn btn-outline btn-sm" id="copyJsonBtn">Copy Backup JSON</button>
+            <button type="button" class="btn btn-outline btn-sm" id="backupExportCsvBtn">Export CSV Statement</button>
+          </div>
+
+          <div class="import-box">
+            <label class="form-label" for="pasteBackupInput">Paste Backup JSON (Android WebView fallback)</label>
+            <textarea id="pasteBackupInput" class="sms-textarea" placeholder='Paste exported {"version":1,"balance":...} JSON here'></textarea>
+            <div style="margin-top: 10px; display: flex; justify-content: flex-end;">
+              <button type="button" class="btn btn-outline btn-sm" id="restorePastedBtn">Restore from Text</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Quick SMS / UPI Tester</h2>
+                <p class="card-subtitle">Works with Kotak, HDFC, SBI, ICICI, Axis, GPay, PhonePe &amp; Paytm alerts</p>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: var(--text-muted); margin: 0 0 12px;">
+              Paste any bank SMS or UPI notification text on the Overview tab or inside the <strong>+</strong> Quick Add drawer. Amounts prefixed with <strong>₹</strong>, <strong>Rs.</strong>, or <strong>INR</strong> are parsed automatically while ignoring account numbers and reference IDs.
+            </p>
+            <button type="button" class="btn btn-outline btn-block" id="openSmsModalFromBackup">Open SMS / UPI Parser</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Reset Local Data</h2>
+                <p class="card-subtitle">Start fresh with ₹0 balance or clear all saved entries</p>
+              </div>
+            </div>
+            <div class="btn-grid">
+              <button type="button" class="btn btn-danger-outline" id="openResetConfirmBtn">Clear All Data &amp; Start Fresh</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Add Button -->
+  <button type="button" class="fab" id="fabBtn" aria-label="Add transaction">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+      <path d="M12 5v14M5 12h14"/>
+    </svg>
+  </button>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <div class="bottom-nav-inner">
+      <button type="button" data-nav="home" class="active">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button type="button" data-nav="passbook">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16M4 12h16M4 18h10"/>
+        </svg>
+        <span>Passbook</span>
+      </button>
+      <button type="button" data-nav="limits">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+        </svg>
+        <span>Limits</span>
+      </button>
+      <button type="button" data-nav="backup">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+        </svg>
+        <span>Backup</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ADD / EDIT TRANSACTION SHEET -->
+  <div class="modal-backdrop" id="txnModal" role="dialog" aria-modal="true" aria-labelledby="txnModalTitle">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="txnModalTitle">Add Transaction</h3>
+        <button type="button" class="close-btn" data-close="txnModal" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" id="modalModeTabs">
+        <button type="button" class="active" data-mode="manual">Manual Entry</button>
+        <button type="button" data-mode="sms">Paste SMS / UPI</button>
+      </div>
+
+      <!-- SMS Parser pane inside modal -->
+      <div id="modalSmsPane" style="display: none;">
+        <div class="form-group">
+          <label class="form-label" for="modalSmsInput">Paste Bank SMS / UPI Text</label>
+          <textarea id="modalSmsInput" class="sms-textarea" style="min-height: 100px;" placeholder="e.g. Sent Rs.1,250.00 from Kotak Bank AC X4811 to Zomato on 18-12-26. Ref 435312980123. Avl Bal Rs.40,800.00"></textarea>
+          <div class="sample-row">
+            <span class="sample-label">Try sample:</span>
+            <button type="button" class="sample-btn" data-modal-sample="debit">Debit SMS</button>
+            <button type="button" class="sample-btn" data-modal-sample="credit">Credit SMS</button>
+            <button type="button" class="sample-btn" data-modal-sample="upi">UPI Paid</button>
+          </div>
+        </div>
+        <div id="modalParsePreview"></div>
+        <div class="sheet-footer">
+          <button type="button" class="btn btn-outline" style="flex: 1;" id="modalApplyToFormBtn">Edit Details</button>
+          <button type="button" class="btn btn-primary" style="flex: 1.4;" id="modalSaveSmsBtn">Save Transaction</button>
+        </div>
+      </div>
+
+      <!-- Manual Entry Form -->
+      <form id="txnForm">
+        <input type="hidden" id="txnEditId" value="" />
+        <div class="type-switch">
+          <button type="button" class="type-btn debit active" id="typeDebitBtn">Debit (-)</button>
+          <button type="button" class="type-btn credit" id="typeCreditBtn">Credit (+)</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="txnAmount">Amount (₹)</label>
+          <div class="amount-input-wrap">
+            <span class="rupee-prefix">₹</span>
+            <input type="number" step="0.01" min="0.01" id="txnAmount" class="form-input amount-input tabular" placeholder="0" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="txnNote">Merchant / Note</label>
+          <input type="text" id="txnNote" class="form-input" placeholder="e.g. Swiggy, Metro Recharge, Salary" maxlength="100" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="txnCategory">Category</label>
+            <select id="txnCategory" class="form-select">
+              <option value="Food">Food</option>
+              <option value="Groceries">Groceries</option>
+              <option value="Transport">Transport</option>
+              <option value="Bills">Bills &amp; Recharge</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Health">Health</option>
+              <option value="Transfer">UPI / Transfer</option>
+              <option value="Salary">Salary / Income</option>
+              <option value="Refund">Refund / Cashback</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="txnDate">Date</label>
+            <input type="date" id="txnDate" class="form-input" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="txnTime">Time</label>
+          <input type="time" id="txnTime" class="form-input" required />
+        </div>
+
+        <div class="sheet-footer">
+          <button type="button" class="btn btn-danger-outline" id="deleteTxnBtn" style="display: none;">Delete</button>
+          <button type="button" class="btn btn-outline" data-close="txnModal" id="cancelTxnBtn" style="flex: 1;">Cancel</button>
+          <button type="submit" class="btn btn-crimson" id="saveTxnBtn" style="flex: 1.5;">Save Debit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- QUICK EDIT BALANCE & LIMITS SHEET -->
+  <div class="modal-backdrop" id="balanceModal" role="dialog" aria-modal="true" aria-labelledby="balanceModalTitle">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="balanceModalTitle">Edit Balance &amp; Limits</h3>
+        <button type="button" class="close-btn" data-close="balanceModal" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="quickLimitsForm">
+        <div class="form-group">
+          <label class="form-label" for="qBalance">Current Account Balance (₹)</label>
+          <div class="amount-input-wrap">
+            <span class="rupee-prefix">₹</span>
+            <input type="number" step="0.01" id="qBalance" class="form-input amount-input tabular" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="qDailyLimit">Daily Spending Limit (₹)</label>
+          <div class="amount-input-wrap">
+            <span class="rupee-prefix">₹</span>
+            <input type="number" step="1" min="1" id="qDailyLimit" class="form-input amount-input tabular" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="qMonthlyLimit">Monthly Spending Limit (₹)</label>
+          <div class="amount-input-wrap">
+            <span class="rupee-prefix">₹</span>
+            <input type="number" step="1" min="1" id="qMonthlyLimit" class="form-input amount-input tabular" required />
+          </div>
+        </div>
+        <div class="sheet-footer">
+          <button type="button" class="btn btn-outline" data-close="balanceModal" style="flex: 1;">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="flex: 1.5;">Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRM SHEET -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="resetModalTitle">Clear All Local Data?</h3>
+        <button type="button" class="close-btn" data-close="resetModal" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">
+        This will delete all saved passbook transactions and reset your Current Account Balance to ₹0. Export a JSON backup first if you want to restore later.
+      </p>
+      <div class="sheet-footer">
+        <button type="button" class="btn btn-outline" data-close="resetModal" style="flex: 1;">Keep Data</button>
+        <button type="button" class="btn btn-crimson" id="confirmResetBtn" style="flex: 1.3;">Clear Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'kotak811_tracker_v1';
+      var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      var MONTH_MAP = {
+        jan: '01', january: '01', feb: '02', february: '02', mar: '03', march: '03',
+        apr: '04', april: '04', may: '05', jun: '06', june: '06', jul: '07', july: '07',
+        aug: '08', august: '08', sep: '09', sept: '09', september: '09',
+        oct: '10', october: '10', nov: '11', november: '11', dec: '12', december: '12'
+      };
+
+      var SAMPLES = {
+        debit: 'Rs.685.50 debited from your Kotak Bank A/c XX4811 on 18-12-26 to VPA swiggy@icici (UPI Ref 435312980421). Avl Bal: Rs.41,814.50.',
+        credit: 'INR 5,000.00 credited to Kotak811 A/c XX4811 by NEFT from ACME DESIGN STUDIO on 18-Dec-2026. Avl Bal INR 46,814.50.',
+        upi: 'Paid ₹240 to Blinkit via UPI. Debited from Kotak Bank XX4811. Ref No 435398761234.'
+      };
+
+      var state = loadState();
+      var ui = {
+        view: 'home',
+        homeFilter: 'all',
+        fullFilter: 'all',
+        search: '',
+        txnType: 'debit',
+        modalMode: 'manual'
+      };
+
+      /* ---------- Date Helpers (strictly local timezone) ---------- */
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function todayISO() {
+        var d = new Date();
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      }
+
+      function offsetDateISO(daysAgo) {
+        var d = new Date();
+        d.setDate(d.getDate() - daysAgo);
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      }
+
+      function nowTimeStr() {
+        var d = new Date();
+        return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+      }
+
+      function currentMonthPrefix() {
+        var t = todayISO();
+        return t.slice(0, 7);
+      }
+
+      function formatDisplayDate(iso) {
+        if (!iso || iso.length !== 10) return iso || '';
+        var parts = iso.split('-');
+        var y = Number(parts[0]);
+        var m = Number(parts[1]) - 1;
+        var day = Number(parts[2]);
+        var label = day + ' ' + (MONTHS[m] || '') + ' ' + y;
+        if (iso === todayISO()) return 'Today · ' + label;
+        if (iso === offsetDateISO(1)) return 'Yesterday · ' + label;
+        return label;
+      }
+
+      function formatMonthLabel(prefix) {
+        var parts = prefix.split('-');
+        var m = Number(parts[1]) - 1;
+        return (MONTHS[m] || '') + ' ' + parts[0];
+      }
+
+      function formatTime12(hhmm) {
+        if (!hhmm || hhmm.indexOf(':') === -1) return hhmm || '';
+        var p = hhmm.split(':');
+        var h = Number(p[0]);
+        var min = p[1];
+        var suffix = h >= 12 ? 'PM' : 'AM';
+        h = h % 12;
+        if (h === 0) h = 12;
+        return h + ':' + min + ' ' + suffix;
+      }
+
+      /* ---------- Currency Formatting (Indian numbering) ---------- */
+      function formatIndianNumber(num, forceDecimals) {
+        var n = Number(num);
+        if (!isFinite(n)) n = 0;
+        var abs = Math.abs(n);
+        var hasDecimals = forceDecimals || Math.abs(abs - Math.round(abs)) > 0.004;
+        var fixed = hasDecimals ? abs.toFixed(2) : String(Math.round(abs));
+        try {
+          return Number(fixed).toLocaleString('en-IN', {
+            minimumFractionDigits: hasDecimals ? 2 : 0,
+            maximumFractionDigits: hasDecimals ? 2 : 0
+          });
+        } catch (err) {
+          var split = fixed.split('.');
+          var intPart = split[0];
+          var decPart = split[1];
+          var last3 = intPart.slice(-3);
+          var rest = intPart.slice(0, -3);
+          if (rest !== '') {
+            last3 = ',' + last3;
+            rest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+          }
+          return rest + last3 + (decPart ? '.' + decPart : '');
+        }
+      }
+
+      function formatINR(num) {
+        var n = Number(num) || 0;
+        return (n < 0 ? '- ₹' : '₹') + formatIndianNumber(n);
+      }
+
+      function formatBalance(num) {
+        if (state.hideBalance) return '₹ ••••••';
+        return formatINR(num);
+      }
+
+      function formatSignedINR(type, amount) {
+        var prefix = type === 'credit' ? '+ ₹' : '- ₹';
+        return prefix + formatIndianNumber(Math.abs(Number(amount) || 0));
+      }
+
+      function round2(n) {
+        return Math.round((Number(n) || 0) * 100) / 100;
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* ---------- Storage & Seed State ---------- */
+      function buildDefaultState() {
+        var d0 = todayISO();
+        var d1 = offsetDateISO(1);
+        var d2 = offsetDateISO(2);
+        var now = Date.now();
+        return {
+          version: 1,
+          initialized: true,
+          balance: 42500,
+          dailyLimit: 2000,
+          monthlyLimit: 30000,
+          hideBalance: false,
+          transactions: [
+            {
+              id: 'seed_1',
+              type: 'debit',
+              amount: 485,
+              note: 'Swiggy Dinner Order',
+              category: 'Food',
+              date: d0,
+              time: '20:15',
+              createdAt: now - 1000
+            },
+            {
+              id: 'seed_2',
+              type: 'credit',
+              amount: 2500,
+              note: 'Freelance UI Payout',
+              category: 'Salary',
+              date: d0,
+              time: '14:40',
+              createdAt: now - 2000
+            },
+            {
+              id: 'seed_3',
+              type: 'debit',
+              amount: 120,
+              note: 'Metro Card Recharge',
+              category: 'Transport',
+              date: d0,
+              time: '09:10',
+              createdAt: now - 3000
+            },
+            {
+              id: 'seed_4',
+              type: 'debit',
+              amount: 1340,
+              note: 'BigBasket Groceries',
+              category: 'Groceries',
+              date: d1,
+              time: '18:22',
+              createdAt: now - 4000
+            },
+            {
+              id: 'seed_5',
+              type: 'debit',
+              amount: 699,
+              note: 'Jio Fiber Broadband',
+              category: 'Bills',
+              date: d1,
+              time: '11:05',
+              createdAt: now - 5000
+            },
+            {
+              id: 'seed_6',
+              type: 'credit',
+              amount: 320,
+              note: 'UPI Cashback Refund',
+              category: 'Refund',
+              date: d2,
+              time: '16:50',
+              createdAt: now - 6000
+            },
+            {
+              id: 'seed_7',
+              type: 'debit',
+              amount: 950,
+              note: 'Apollo Pharmacy',
+              category: 'Health',
+              date: d2,
+              time: '12:30',
+              createdAt: now - 7000
+            }
+          ]
+        };
+      }
+
+      function normalizeState(raw) {
+        if (!raw || typeof raw !== 'object') return buildDefaultState();
+        var txns = Array.isArray(raw.transactions) ? raw.transactions.filter(function (t) {
+          return t && (t.type === 'debit' || t.type === 'credit') && Number(t.amount) > 0 && t.date;
+        }).map(function (t, i) {
+          return {
+            id: String(t.id || ('txn_' + Date.now() + '_' + i)),
+            type: t.type,
+            amount: round2(Number(t.amount)),
+            note: String(t.note || (t.type === 'credit' ? 'Credit Entry' : 'Expense')).slice(0, 100),
+            category: String(t.category || 'Other'),
+            date: /^\d{4}-\d{2}-\d{2}$/.test(String(t.date)) ? String(t.date) : todayISO(),
+            time: /^\d{2}:\d{2}$/.test(String(t.time)) ? String(t.time) : '12:00',
+            createdAt: Number(t.createdAt) || (Date.now() - i)
+          };
+        }) : [];
+
+        return {
+          version: 1,
+          initialized: true,
+          balance: round2(Number(raw.balance) || 0),
+          dailyLimit: Math.max(1, round2(Number(raw.dailyLimit) || 2000)),
+          monthlyLimit: Math.max(1, round2(Number(raw.monthlyLimit) || 30000)),
+          hideBalance: Boolean(raw.hideBalance),
+          transactions: txns
+        };
+      }
+
+      function loadState() {
+        try {
+          var saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) {
+            var seed = buildDefaultState();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+            return seed;
+          }
+          return normalizeState(JSON.parse(saved));
+        } catch (err) {
+          return buildDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('Storage quota full — export a backup soon.', 'error');
+        }
+      }
+
+      /* ---------- Toast ---------- */
+      var toastTimer = null;
+      function showToast(msg, kind) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = 'toast show' + (kind ? ' ' + kind : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.className = 'toast';
+        }, 2600);
+      }
+
+      /* ---------- Accounting & Passbook Math ---------- */
+      function sortTxnsDesc(list) {
+        return list.slice().sort(function (a, b) {
+          if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+          if (a.time !== b.time) return a.time < b.time ? 1 : -1;
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+      }
+
+      function getMetrics() {
+        var today = todayISO();
+        var month = currentMonthPrefix();
+        var spentToday = 0;
+        var creditedToday = 0;
+        var spentMonth = 0;
+        var creditedMonth = 0;
+        var categoryTotals = {};
+
+        for (var i = 0; i < state.transactions.length; i++) {
+          var t = state.transactions[i];
+          if (t.date === today) {
+            if (t.type === 'debit') spentToday += t.amount;
+            else creditedToday += t.amount;
+          }
+          if (t.date.slice(0, 7) === month) {
+            if (t.type === 'debit') {
+              spentMonth += t.amount;
+              categoryTotals[t.category] = (categoryTotals[t.category] || 0) + t.amount;
+            } else {
+              creditedMonth += t.amount;
+            }
+          }
+        }
+
+        return {
+          spentToday: round2(spentToday),
+          creditedToday: round2(creditedToday),
+          spentMonth: round2(spentMonth),
+          creditedMonth: round2(creditedMonth),
+          categoryTotals: categoryTotals
+        };
+      }
+
+      function computeDayGroups(filter, searchQuery) {
+        var sorted = sortTxnsDesc(state.transactions);
+        var groupsMap = {};
+        var orderedDates = [];
+
+        for (var i = 0; i < sorted.length; i++) {
+          var t = sorted[i];
+          if (!groupsMap[t.date]) {
+            groupsMap[t.date] = {
+              date: t.date,
+              all: [],
+              filtered: [],
+              totalDebit: 0,
+              totalCredit: 0,
+              closingBalance: 0
+            };
+            orderedDates.push(t.date);
+          }
+          var g = groupsMap[t.date];
+          g.all.push(t);
+          if (t.type === 'debit') g.totalDebit += t.amount;
+          else g.totalCredit += t.amount;
+        }
+
+        // Walk newest -> oldest to calculate exact Closing Balance per day
+        var runningBalance = state.balance;
+        for (var d = 0; d < orderedDates.length; d++) {
+          var grp = groupsMap[orderedDates[d]];
+          grp.totalDebit = round2(grp.totalDebit);
+          grp.totalCredit = round2(grp.totalCredit);
+          grp.closingBalance = round2(runningBalance);
+          runningBalance = round2(runningBalance - (grp.totalCredit - grp.totalDebit));
+        }
+
+        var q = (searchQuery || '').trim().toLowerCase();
+        var result = [];
+        for (var k = 0; k < orderedDates.length; k++) {
+          var dayGrp = groupsMap[orderedDates[k]];
+          dayGrp.filtered = dayGrp.all.filter(function (item) {
+            if (filter === 'debit' && item.type !== 'debit') return false;
+            if (filter === 'credit' && item.type !== 'credit') return false;
+            if (q) {
+              var hay = (item.note + ' ' + item.category + ' ' + item.date + ' ' + item.amount).toLowerCase();
+              if (hay.indexOf(q) === -1) return false;
+            }
+            return true;
+          });
+          if (dayGrp.filtered.length > 0) result.push(dayGrp);
+        }
+        return result;
+      }
+
+      /* ---------- SMS / UPI Auto-Parser (100% Offline) ---------- */
+      function parseNumberToken(str) {
+        var cleaned = String(str).replace(/,/g, '').trim();
+        var val = parseFloat(cleaned);
+        return isFinite(val) && val > 0 ? round2(val) : null;
+      }
+
+      function inferCategory(text, type) {
+        var lower = text.toLowerCase();
+        if (type === 'credit') {
+          if (/salary|payroll|stipend|payout/.test(lower)) return 'Salary';
+          if (/refund|cashback|reversal|reversed|reward/.test(lower)) return 'Refund';
+          if (/interest/.test(lower)) return 'Salary';
+          return 'Transfer';
+        }
+        if (/swiggy|zomato|dominos|kfc|mcdonald|starbucks|cafe|restaurant|food|eat/.test(lower)) return 'Food';
+        if (/bigbasket|blinkit|zepto|instamart|dmart|grocery|supermarket|fresh|milk/.test(lower)) return 'Groceries';
+        if (/uber|ola|rapido|metro|irctc|train|flight|petrol|fuel|hpcl|bpcl|fastag|cab|bus/.test(lower)) return 'Transport';
+        if (/jio|airtel|vodafone|vi |electricity|bescom|tata power|gas|broadband|wifi|recharge|bill|emi|rent/.test(lower)) return 'Bills';
+        if (/amazon|flipkart|myntra|ajio|meesho|nykaa|apple|mall|store|shopping/.test(lower)) return 'Shopping';
+        if (/apollo|pharmacy|medplus|hospital|clinic|doctor|health|1mg/.test(lower)) return 'Health';
+        return 'Transfer';
+      }
+
+      function parseSmsDate(text) {
+        // DD-MM-YYYY or DD/MM/YY
+        var numMatch = text.match(/\b(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})\b/);
+        if (numMatch) {
+          var day = Number(numMatch[1]);
+          var mon = Number(numMatch[2]);
+          var yr = Number(numMatch[3]);
+          if (yr < 100) yr += 2000;
+          if (mon >= 1 && mon <= 12 && day >= 1 && day <= 31 && yr >= 2000 && yr <= 2099) {
+            return yr + '-' + pad2(mon) + '-' + pad2(day);
+          }
+        }
+        // DD-Mon-YY or DD Mon YYYY
+        var monMatch = text.match(/\b(\d{1,2})[\s\-]([A-Za-z]{3,9})[\s\-]?(\d{2,4})?\b/);
+        if (monMatch) {
+          var mKey = monMatch[2].toLowerCase();
+          if (MONTH_MAP[mKey]) {
+            var dd = Number(monMatch[1]);
+            var yy = monMatch[3] ? Number(monMatch[3]) : new Date().getFullYear();
+            if (yy < 100) yy += 2000;
+            if (dd >= 1 && dd <= 31) {
+              return yy + '-' + MONTH_MAP[mKey] + '-' + pad2(dd);
+            }
+          }
+        }
+        return todayISO();
+      }
+
+      function extractMerchant(text, type) {
+        var cleaned = text.replace(/\s+/g, ' ').trim();
+        var patterns = type === 'credit'
+          ? [
+              /\bfrom\s+(?:VPA\s+)?([A-Za-z0-9@._&\-\s]{2,40}?)(?=\s+(?:on|via|ref|upi|avl|bal|info|dated|through|is)\b|[.,;]|$)/i,
+              /\bby\s+(?:NEFT|IMPS|UPI|RTGS)?\s*(?:from\s+)?([A-Za-z0-9@._&\-\s]{2,40}?)(?=\s+(?:on|via|ref|avl|bal)\b|[.,;]|$)/i
+            ]
+          : [
+              /\bto\s+(?:VPA\s+)?([A-Za-z0-9@._&\-\s]{2,40}?)(?=\s+(?:on|via|ref|upi|avl|bal|not|if|dated|from|is|\()\b|[.,;]|$)/i,
+              /\bat\s+([A-Za-z0-9@._&\-\s]{2,40}?)(?=\s+(?:on|via|ref|upi|avl|bal|not|if|dated|\()\b|[.,;]|$)/i,
+              /\bspent\s+on\s+([A-Za-z0-9@._&\-\s]{2,40}?)(?=\s+(?:on|via|using|ref|upi|avl|bal|not|if|dated|\()\b|[.,;]|$)/i,
+              /\bpaid\s+(?:rs\.?|inr|₹)?[\d,.\s]+to\s+([A-Za-z0-9@._&\-\s]{2,40}?)(?=\s+(?:on|via|ref|upi|avl|bal|\()\b|[.,;]|$)/i
+            ];
+
+        for (var i = 0; i < patterns.length; i++) {
+          var m = cleaned.match(patterns[i]);
+          if (m && m[1]) {
+            var candidate = m[1].replace(/\b(vpa|a\/c|acct|bank|upi)\b/gi, '').replace(/\s+/g, ' ').trim();
+            if (candidate.indexOf('@') !== -1) {
+              var handle = candidate.split('@')[0].replace(/[._\-]+/g, ' ').trim();
+              if (handle.length >= 2) candidate = handle;
+            }
+            if (candidate.length >= 2 && !/^(your|you|ac|a\/c|xx\d+|\d+)$/i.test(candidate)) {
+              return candidate.replace(/\b\w/g, function (c) { return c.toUpperCase(); }).slice(0, 60);
+            }
+          }
+        }
+        return type === 'credit' ? 'SMS Credit' : 'UPI / Bank Expense';
+      }
+
+      function parseBankMessage(raw) {
+        var text = String(raw || '').trim();
+        if (!text) return null;
+
+        // 1. Identify available balance if present (so we never confuse it with txn amount)
+        var balRegex = /(?:avl\.?|avbl\.?|avail\.?|available|clear|curr(?:ent)?|updated|closing)\s*(?:bal(?:ance)?)\s*(?:is|:|-)?\s*(?:₹|rs\.?|inr)\s*([\d,]+(?:\.\d{1,2})?)/i;
+        var balMatch = text.match(balRegex);
+        var avlBalance = balMatch ? parseNumberToken(balMatch[1]) : null;
+
+        // 2. Find all currency-prefixed amounts
+        var amtRegex = /(₹|rs\.?|inr)\s*([\d,]+(?:\.\d{1,2})?)/gi;
+        var matches = [];
+        var m;
+        while ((m = amtRegex.exec(text)) !== null) {
+          var startIdx = m.index;
+          var before = text.slice(Math.max(0, startIdx - 28), startIdx).toLowerCase();
+          var isBalanceToken = /(avl|avbl|avail|balance|\bbal\b|limit)/.test(before);
+          var val = parseNumberToken(m[2]);
+          if (val !== null) {
+            matches.push({ amount: val, isBalance: isBalanceToken, index: startIdx });
+          }
+        }
+
+        var txnAmount = null;
+        for (var i = 0; i < matches.length; i++) {
+          if (!matches[i].isBalance) {
+            txnAmount = matches[i].amount;
+            break;
+          }
+        }
+        if (txnAmount === null && matches.length > 0 && avlBalance === null) {
+          txnAmount = matches[0].amount;
+        }
+        // Fallback: plain number immediately near debit/credit verb
+        if (txnAmount === null) {
+          var verbMatch = text.match(/(?:debited|credited|paid|sent|received|spent)\s+(?:by|of|rs\.?|inr|₹)?\s*([\d,]+(?:\.\d{1,2})?)/i);
+          if (verbMatch) txnAmount = parseNumberToken(verbMatch[1]);
+        }
+
+        if (txnAmount === null) return null;
+
+        // 3. Detect Debit vs Credit with weighted keywords
+        var lower = text.toLowerCase();
+        var debitScore = 0;
+        var creditScore = 0;
+
+        var debitRules = [
+          [/\bdebited\b|\bdebit\b|\bdr\b/, 4],
+          [/\bspent\b|\bpaid\b|\bsent\b|\bwithdrawn\b|\bdeducted\b|\bcharged\b/, 3],
+          [/\bpurchase\b|\bautopay\b|\bpayment to\b|\btransferred to\b|\bupi\/p2m\b/, 2]
+        ];
+        var creditRules = [
+          [/\bcredited\b|\bcredit\b|\bcr\b/, 4],
+          [/\breceived\b|\bdeposited\b|\brefund\b|\bcashback\b|\breversed\b|\bsalary\b/, 3],
+          [/\badded\b|\btransferred from\b|\binterest\b|\bcredited by\b/, 2]
+        ];
+
+        debitRules.forEach(function (rule) { if (rule[0].test(lower)) debitScore += rule[1]; });
+        creditRules.forEach(function (rule) { if (rule[0].test(lower)) creditScore += rule[1]; });
+
+        var type = creditScore > debitScore ? 'credit' : 'debit';
+        var note = extractMerchant(text, type);
+        var category = inferCategory(text + ' ' + note, type);
+        var date = parseSmsDate(text);
+
+        return {
+          type: type,
+          amount: txnAmount,
+          note: note,
+          category: category,
+          date: date,
+          time: nowTimeStr(),
+          avlBalance: avlBalance
+        };
+      }
+
+      /* ---------- Rendering Helpers ---------- */
+      function getEyeIconSvg(hidden) {
+        if (hidden) {
+          return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"/>' +
+            '<path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.82 21.82 0 0 1-2.16 3.19"/>' +
+            '<line x1="1" y1="1" x2="23" y2="23"/></svg>';
+        }
+        return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/>' +
+          '<circle cx="12" cy="12" r="3"/></svg>';
+      }
+
+      function renderGaugeHtml(label, spent, limit) {
+        var safeLimit = Math.max(1, Number(limit) || 1);
+        var pct = (spent / safeLimit) * 100;
+        var pctDisplay = Math.round(pct);
+        var scaleX = Math.min(1, Math.max(0, spent / safeLimit));
+        var stateCls = 'ok';
+        var statusText = pctDisplay + '% · On track';
+        if (pct > 100) {
+          stateCls = 'over';
+          statusText = pctDisplay + '% · Over limit';
+        } else if (pct >= 80) {
+          stateCls = 'warn';
+          statusText = pctDisplay + '% · Near limit';
+        }
+        var diff = round2(safeLimit - spent);
+        var rightText = diff >= 0
+          ? 'Left: <strong>' + escapeHtml(formatINR(diff)) + '</strong>'
+          : 'Exceeded by <strong>' + escapeHtml(formatINR(Math.abs(diff))) + '</strong>';
+
+        return '<div class="gauge-block">' +
+          '<div class="gauge-top">' +
+            '<span class="gauge-name">' + escapeHtml(label) + '</span>' +
+            '<span class="gauge-status ' + stateCls + ' tabular">' + escapeHtml(statusText) + '</span>' +
+          '</div>' +
+          '<div class="gauge-track" role="progressbar" aria-valuenow="' + Math.min(100, pctDisplay) + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + escapeHtml(label) + '">' +
+            '<div class="gauge-fill ' + stateCls + '" style="transform: scaleX(' + scaleX.toFixed(4) + ');"></div>' +
+          '</div>' +
+          '<div class="gauge-meta tabular">' +
+            '<span><strong>' + escapeHtml(formatINR(spent)) + '</strong> of ' + escapeHtml(formatINR(safeLimit)) + '</span>' +
+            '<span>' + rightText + '</span>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function categoryCode(cat) {
+        var map = {
+          Food: 'FD', Groceries: 'GR', Transport: 'TR', Bills: 'BL',
+          Shopping: 'SH', Health: 'HL', Transfer: 'UP', Salary: 'SL',
+          Refund: 'RF', Other: 'OT'
+        };
+        return map[cat] || String(cat || 'TX').slice(0, 2).toUpperCase();
+      }
+
+      function renderPassbookGroupsHtml(groups, maxDays) {
+        if (!groups || groups.length === 0) {
+          return '<div class="empty-state">' +
+            '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#9AA8B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+              '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/>' +
+            '</svg>' +
+            '<div class="empty-title">No matching transactions</div>' +
+            '<div class="empty-desc">Tap the + button to log an expense or paste a bank SMS / UPI alert.</div>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-open-add="true">Add Transaction</button>' +
+          '</div>';
+        }
+
+        var visible = maxDays ? groups.slice(0, maxDays) : groups;
+        var html = '';
+        for (var i = 0; i < visible.length; i++) {
+          var g = visible[i];
+          var countLabel = g.all.length === 1 ? '1 entry' : g.all.length + ' entries';
+          html += '<div class="day-group">' +
+            '<div class="day-card">' +
+              '<div class="day-header">' +
+                '<div>' +
+                  '<div class="day-header-top">' +
+                    '<span><span class="day-title">' + escapeHtml(formatDisplayDate(g.date)) + '</span><span class="day-count">· ' + escapeHtml(countLabel) + '</span></span>' +
+                  '</div>' +
+                  '<div class="day-totals tabular">' +
+                    '<span class="day-total-item">Spent <strong class="debit">- ' + escapeHtml(formatINR(g.totalDebit)) + '</strong></span>' +
+                    '<span aria-hidden="true">·</span>' +
+                    '<span class="day-total-item">Credited <strong class="credit">+ ' + escapeHtml(formatINR(g.totalCredit)) + '</strong></span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="day-closing tabular">Closing Bal <strong>' + escapeHtml(formatBalance(g.closingBalance)) + '</strong></div>' +
+              '</div>';
+
+          for (var j = 0; j < g.filtered.length; j++) {
+            var t = g.filtered[j];
+            html += '<button type="button" class="txn-row" data-edit-id="' + escapeHtml(t.id) + '">' +
+              '<span class="txn-avatar ' + t.type + '" aria-hidden="true">' + escapeHtml(categoryCode(t.category)) + '</span>' +
+              '<span class="txn-main">' +
+                '<span class="txn-note" style="display:block;">' + escapeHtml(t.note) + '</span>' +
+                '<span class="txn-meta" style="display:block;">' + escapeHtml(t.category) + ' · ' + escapeHtml(formatTime12(t.time)) + '</span>' +
+              '</span>' +
+              '<span class="txn-amount-wrap">' +
+                '<span class="txn-amount ' + t.type + ' tabular" style="display:block;">' + escapeHtml(formatSignedINR(t.type, t.amount)) + '</span>' +
+                '<span class="txn-type-label" style="display:block;">' + (t.type === 'credit' ? 'Credited' : 'Debited') + '</span>' +
+              '</span>' +
+            '</button>';
+          }
+          html += '</div></div>';
+        }
+        return html;
+      }
+
+      function renderParsePreviewHtml(parsed, syncCheckboxId) {
+        if (!parsed) return '';
+        var typeText = parsed.type === 'credit' ? 'Detected Credit (+)' : 'Detected Debit (-)';
+        var syncHtml = '';
+        if (parsed.avlBalance !== null) {
+          syncHtml = '<label class="parse-bal-sync">' +
+            '<input type="checkbox" id="' + syncCheckboxId + '" checked />' +
+            '<span>Update Current Account Balance to <strong>' + escapeHtml(formatINR(parsed.avlBalance)) + '</strong></span>' +
+          '</label>';
+        }
+        return '<div class="parse-preview">' +
+          '<div class="parse-preview-row">' +
+            '<span class="parse-amount ' + parsed.type + ' tabular">' + escapeHtml(formatSignedINR(parsed.type, parsed.amount)) + '</span>' +
+            '<span class="parse-meta" style="font-weight:700; color:' + (parsed.type === 'credit' ? 'var(--emerald)' : 'var(--crimson-dark)') + ';">' + escapeHtml(typeText) + '</span>' +
+          '</div>' +
+          '<div class="parse-note">' + escapeHtml(parsed.note) + '</div>' +
+          '<div class="parse-meta">' + escapeHtml(parsed.category) + ' · ' + escapeHtml(formatDisplayDate(parsed.date)) + '</div>' +
+          syncHtml +
+        '</div>';
+      }
+
+      function renderCategoryBreakdown(metrics) {
+        var entries = Object.keys(metrics.categoryTotals).map(function (cat) {
+          return { cat: cat, amount: round2(metrics.categoryTotals[cat]) };
+        }).sort(function (a, b) { return b.amount - a.amount; });
+
+        document.getElementById('categoryMonthLabel').textContent =
+          'Debit spending · ' + formatMonthLabel(currentMonthPrefix());
+
+        var el = document.getElementById('categoryBreakdown');
+        if (entries.length === 0) {
+          el.innerHTML = '<p style="font-size:13px; color:var(--text-muted); margin:0;">No debit entries recorded this month yet.</p>';
+          return;
+        }
+        var max = entries[0].amount || 1;
+        var html = '';
+        for (var i = 0; i < entries.length; i++) {
+          var e = entries[i];
+          var pct = Math.max(4, Math.round((e.amount / max) * 100));
+          var share = metrics.spentMonth > 0 ? Math.round((e.amount / metrics.spentMonth) * 100) : 0;
+          html += '<div class="cat-row">' +
+            '<div class="cat-info">' +
+              '<div class="cat-name-line tabular">' +
+                '<span>' + escapeHtml(e.cat) + ' <span style="color:var(--text-light); font-weight:500;">· ' + share + '%</span></span>' +
+                '<strong>' + escapeHtml(formatINR(e.amount)) + '</strong>' +
+              '</div>' +
+              '<div class="cat-bar-track"><div class="cat-bar-fill" style="width:' + pct + '%;"></div></div>' +
+            '</div>' +
+          '</div>';
+        }
+        el.innerHTML = html;
+      }
+
+      function renderAll() {
+        var m = getMetrics();
+
+        // Eye icon & balance values
+        var eyeBtn = document.getElementById('toggleEyeBtn');
+        eyeBtn.innerHTML = getEyeIconSvg(state.hideBalance);
+        eyeBtn.setAttribute('aria-pressed', state.hideBalance ? 'true' : 'false');
+
+        document.getElementById('heroBalance').textContent = formatBalance(state.balance);
+        document.getElementById('heroDateMeta').textContent =
+          formatDisplayDate(todayISO()) + ' · ' + state.transactions.length + ' entries stored offline';
+
+        document.getElementById('snapAccount').textContent = formatBalance(state.balance);
+        document.getElementById('snapSpent').textContent = '- ' + formatINR(m.spentToday);
+        document.getElementById('snapCredited').textContent = '+ ' + formatINR(m.creditedToday);
+
+        // Gauges (Home + Limits view)
+        var gaugesHtml =
+          renderGaugeHtml('Daily Spending Limit', m.spentToday, state.dailyLimit) +
+          renderGaugeHtml('Monthly Spending Limit · ' + formatMonthLabel(currentMonthPrefix()), m.spentMonth, state.monthlyLimit);
+        document.getElementById('homeGauges').innerHTML = gaugesHtml;
+        document.getElementById('limitsViewGauges').innerHTML = gaugesHtml;
+
+        // Home Passbook (shows up to 5 recent date groups)
+        var homeGroups = computeDayGroups(ui.homeFilter, '');
+        document.getElementById('homePassbookList').innerHTML = renderPassbookGroupsHtml(homeGroups, 5);
+        document.getElementById('homePassbookSub').textContent =
+          homeGroups.length > 5 ? 'Showing latest 5 days · Tap Full Passbook for all' : 'Grouped by date with closing balance';
+
+        // Full Passbook
+        var fullGroups = computeDayGroups(ui.fullFilter, ui.search);
+        var filteredCount = fullGroups.reduce(function (acc, g) { return acc + g.filtered.length; }, 0);
+        document.getElementById('fullPassbookSummary').textContent =
+          filteredCount + ' ' + (filteredCount === 1 ? 'entry' : 'entries') + ' across ' + fullGroups.length + ' ' + (fullGroups.length === 1 ? 'day' : 'days');
+        document.getElementById('fullPassbookList').innerHTML = renderPassbookGroupsHtml(fullGroups, 0);
+
+        // Limits form inputs (don't overwrite while actively typing unless switching view)
+        var activeEl = document.activeElement;
+        if (activeEl !== document.getElementById('cfgBalance')) {
+          document.getElementById('cfgBalance').value = state.balance;
+        }
+        if (activeEl !== document.getElementById('cfgDailyLimit')) {
+          document.getElementById('cfgDailyLimit').value = state.dailyLimit;
+        }
+        if (activeEl !== document.getElementById('cfgMonthlyLimit')) {
+          document.getElementById('cfgMonthlyLimit').value = state.monthlyLimit;
+        }
+        renderCategoryBreakdown(m);
+
+        // Backup stats
+        var uniqueDays = {};
+        state.transactions.forEach(function (t) { uniqueDays[t.date] = true; });
+        var bytes = 0;
+        try {
+          bytes = JSON.stringify(state).length;
+        } catch (err) {
+          bytes = 0;
+        }
+        document.getElementById('bkpTxnCount').textContent = String(state.transactions.length);
+        document.getElementById('bkpSize').textContent = (bytes / 1024).toFixed(1) + ' KB';
+        document.getElementById('bkpDaysCount').textContent = String(Object.keys(uniqueDays).length);
+
+        // Sync active navigation states
+        var navButtons = document.querySelectorAll('[data-nav]');
+        for (var i = 0; i < navButtons.length; i++) {
+          navButtons[i].classList.toggle('active', navButtons[i].getAttribute('data-nav') === ui.view);
+        }
+        var views = document.querySelectorAll('.view');
+        for (var v = 0; v < views.length; v++) {
+          views[v].classList.toggle('active', views[v].id === 'view-' + ui.view);
+        }
+      }
+
+      /* ---------- Transactions CRUD ---------- */
+      function addTransaction(payload, syncAvlBalance) {
+        var txn = {
+          id: 'txn_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+          type: payload.type === 'credit' ? 'credit' : 'debit',
+          amount: round2(Number(payload.amount)),
+          note: String(payload.note || (payload.type === 'credit' ? 'Credit Entry' : 'Expense')).trim().slice(0, 100),
+          category: String(payload.category || 'Other'),
+          date: /^\d{4}-\d{2}-\d{2}$/.test(String(payload.date)) ? payload.date : todayISO(),
+          time: /^\d{2}:\d{2}$/.test(String(payload.time)) ? payload.time : nowTimeStr(),
+          createdAt: Date.now()
+        };
+        state.transactions.push(txn);
+        if (typeof syncAvlBalance === 'number' && isFinite(syncAvlBalance)) {
+          state.balance = round2(syncAvlBalance);
+        } else {
+          state.balance = round2(state.balance + (txn.type === 'credit' ? txn.amount : -txn.amount));
+        }
+        saveState();
+        renderAll();
+        return txn;
+      }
+
+      function updateTransaction(id, payload) {
+        var idx = -1;
+        for (var i = 0; i < state.transactions.length; i++) {
+          if (state.transactions[i].id === id) { idx = i; break; }
+        }
+        if (idx === -1) return;
+        var old = state.transactions[idx];
+        // Reverse old effect on current balance
+        state.balance = round2(state.balance - (old.type === 'credit' ? old.amount : -old.amount));
+        var updated = {
+          id: old.id,
+          type: payload.type === 'credit' ? 'credit' : 'debit',
+          amount: round2(Number(payload.amount)),
+          note: String(payload.note || '').trim().slice(0, 100) || (payload.type === 'credit' ? 'Credit Entry' : 'Expense'),
+          category: String(payload.category || 'Other'),
+          date: payload.date || old.date,
+          time: payload.time || old.time,
+          createdAt: old.createdAt
+        };
+        state.transactions[idx] = updated;
+        // Apply new effect
+        state.balance = round2(state.balance + (updated.type === 'credit' ? updated.amount : -updated.amount));
+        saveState();
+        renderAll();
+      }
+
+      function deleteTransaction(id) {
+        var idx = -1;
+        for (var i = 0; i < state.transactions.length; i++) {
+          if (state.transactions[i].id === id) { idx = i; break; }
+        }
+        if (idx === -1) return;
+        var removed = state.transactions[idx];
+        state.transactions.splice(idx, 1);
+        state.balance = round2(state.balance - (removed.type === 'credit' ? removed.amount : -removed.amount));
+        saveState();
+        renderAll();
+      }
+
+      /* ---------- Modals ---------- */
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+      }
+
+      function setTxnType(type) {
+        ui.txnType = type === 'credit' ? 'credit' : 'debit';
+        document.getElementById('typeDebitBtn').classList.toggle('active', ui.txnType === 'debit');
+        document.getElementById('typeCreditBtn').classList.toggle('active', ui.txnType === 'credit');
+        var saveBtn = document.getElementById('saveTxnBtn');
+        var isEditing = Boolean(document.getElementById('txnEditId').value);
+        if (isEditing) {
+          saveBtn.textContent = 'Save Changes';
+          saveBtn.className = 'btn btn-primary';
+        } else if (ui.txnType === 'credit') {
+          saveBtn.textContent = 'Save Credit (+)';
+          saveBtn.className = 'btn btn-primary';
+        } else {
+          saveBtn.textContent = 'Save Debit (-)';
+          saveBtn.className = 'btn btn-crimson';
+        }
+      }
+
+      function setModalMode(mode) {
+        ui.modalMode = mode === 'sms' ? 'sms' : 'manual';
+        var btns = document.querySelectorAll('#modalModeTabs button');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i].getAttribute('data-mode') === ui.modalMode);
+        }
+        document.getElementById('modalSmsPane').style.display = ui.modalMode === 'sms' ? 'block' : 'none';
+        document.getElementById('txnForm').style.display = ui.modalMode === 'manual' ? 'block' : 'none';
+      }
+
+      function openAddModal(mode) {
+        document.getElementById('txnModalTitle').textContent = 'Add Transaction';
+        document.getElementById('txnEditId').value = '';
+        document.getElementById('modalModeTabs').style.display = 'grid';
+        document.getElementById('deleteTxnBtn').style.display = 'none';
+        document.getElementById('cancelTxnBtn').style.display = 'inline-flex';
+        document.getElementById('txnAmount').value = '';
+        document.getElementById('txnNote').value = '';
+        document.getElementById('txnCategory').value = 'Food';
+        document.getElementById('txnDate').value = todayISO();
+        document.getElementById('txnTime').value = nowTimeStr();
+        document.getElementById('modalSmsInput').value = '';
+        document.getElementById('modalParsePreview').innerHTML = '';
+        setTxnType('debit');
+        setModalMode(mode || 'manual');
+        openModal('txnModal');
+        if (mode === 'sms') {
+          setTimeout(function () { document.getElementById('modalSmsInput').focus(); }, 60);
+        } else {
+          setTimeout(function () { document.getElementById('txnAmount').focus(); }, 60);
+        }
+      }
+
+      function openEditModal(id) {
+        var found = null;
+        for (var i = 0; i < state.transactions.length; i++) {
+          if (state.transactions[i].id === id) { found = state.transactions[i]; break; }
+        }
+        if (!found) return;
+        document.getElementById('txnModalTitle').textContent = 'Edit Transaction';
+        document.getElementById('txnEditId').value = found.id;
+        document.getElementById('modalModeTabs').style.display = 'none';
+        document.getElementById('deleteTxnBtn').style.display = 'inline-flex';
+        document.getElementById('cancelTxnBtn').style.display = 'none';
+        document.getElementById('txnAmount').value = found.amount;
+        document.getElementById('txnNote').value = found.note;
+        document.getElementById('txnCategory').value = found.category;
+        document.getElementById('txnDate').value = found.date;
+        document.getElementById('txnTime').value = found.time;
+        setTxnType(found.type);
+        setModalMode('manual');
+        openModal('txnModal');
+      }
+
+      function openQuickBalanceModal() {
+        document.getElementById('qBalance').value = state.balance;
+        document.getElementById('qDailyLimit').value = state.dailyLimit;
+        document.getElementById('qMonthlyLimit').value = state.monthlyLimit;
+        openModal('balanceModal');
+      }
+
+      function navigate(view) {
+        ui.view = view;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      /* ---------- Export / Import Helpers ---------- */
+      function downloadTextFile(content, filename, mime) {
+        try {
+          var blob = new Blob([content], { type: mime });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function exportBackupJson() {
+        var payload = JSON.stringify({
+          app: 'Kotak811 Tracker',
+          exportedAt: new Date().toISOString(),
+          version: 1,
+          balance: state.balance,
+          dailyLimit: state.dailyLimit,
+          monthlyLimit: state.monthlyLimit,
+          hideBalance: state.hideBalance,
+          transactions: state.transactions
+        }, null, 2);
+        var ok = downloadTextFile(payload, 'kotak811-backup-' + todayISO() + '.json', 'application/json');
+        showToast(ok ? 'Backup JSON exported' : 'Use Copy Backup JSON instead', ok ? 'success' : 'error');
+      }
+
+      function exportCsv() {
+        var sorted = sortTxnsDesc(state.transactions);
+        var rows = ['Date,Time,Type,Category,Note,Amount (INR)'];
+        for (var i = 0; i < sorted.length; i++) {
+          var t = sorted[i];
+          var safeNote = '"' + String(t.note).replace(/"/g, '""') + '"';
+          rows.push([t.date, t.time, t.type === 'credit' ? 'Credit' : 'Debit', t.category, safeNote, (t.type === 'credit' ? '' : '-') + t.amount.toFixed(2)].join(','));
+        }
+        var ok = downloadTextFile(rows.join('\n'), 'kotak811-passbook-' + todayISO() + '.csv', 'text/csv');
+        showToast(ok ? 'CSV statement exported' : 'Export failed on this device', ok ? 'success' : 'error');
+      }
+
+      function importBackupFromString(jsonText) {
+        try {
+          var parsed = JSON.parse(jsonText);
+          if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.transactions)) {
+            showToast('Invalid backup file format', 'error');
+            return false;
+          }
+          state = normalizeState(parsed);
+          saveState();
+          renderAll();
+          showToast('Restored ' + state.transactions.length + ' entries', 'success');
+          return true;
+        } catch (err) {
+          showToast('Could not read JSON backup', 'error');
+          return false;
+        }
+      }
+
+      /* ---------- Event Wiring ---------- */
+      // Navigation buttons
+      document.addEventListener('click', function (e) {
+        var navBtn = e.target.closest('[data-nav]');
+        if (navBtn) {
+          navigate(navBtn.getAttribute('data-nav'));
+          return;
+        }
+        var jumpBtn = e.target.closest('[data-nav-jump]');
+        if (jumpBtn) {
+          navigate(jumpBtn.getAttribute('data-nav-jump'));
+          return;
+        }
+        var closeBtn = e.target.closest('[data-close]');
+        if (closeBtn) {
+          closeModal(closeBtn.getAttribute('data-close'));
+          return;
+        }
+        var filterBtn = e.target.closest('[data-filter]');
+        if (filterBtn) {
+          var scope = filterBtn.getAttribute('data-scope');
+          var val = filterBtn.getAttribute('data-filter');
+          if (scope === 'home') ui.homeFilter = val;
+          else ui.fullFilter = val;
+          var siblings = filterBtn.parentNode.querySelectorAll('[data-filter]');
+          for (var i = 0; i < siblings.length; i++) {
+            siblings[i].classList.toggle('active', siblings[i].getAttribute('data-filter') === val);
+          }
+          renderAll();
+          return;
+        }
+        var editRow = e.target.closest('[data-edit-id]');
+        if (editRow) {
+          openEditModal(editRow.getAttribute('data-edit-id'));
+          return;
+        }
+        var openAddTrigger = e.target.closest('[data-open-add]');
+        if (openAddTrigger) {
+          openAddModal('manual');
+          return;
+        }
+        var sampleBtn = e.target.closest('[data-sample]');
+        if (sampleBtn) {
+          var key = sampleBtn.getAttribute('data-sample');
+          document.getElementById('inlineSmsInput').value = SAMPLES[key] || '';
+          document.getElementById('inlineParsePreview').innerHTML =
+            renderParsePreviewHtml(parseBankMessage(SAMPLES[key]), 'inlineSyncBalCheck');
+          return;
+        }
+        var modalSampleBtn = e.target.closest('[data-modal-sample]');
+        if (modalSampleBtn) {
+          var mKey = modalSampleBtn.getAttribute('data-modal-sample');
+          document.getElementById('modalSmsInput').value = SAMPLES[mKey] || '';
+          document.getElementById('modalParsePreview').innerHTML =
+            renderParsePreviewHtml(parseBankMessage(SAMPLES[mKey]), 'modalSyncBalCheck');
+          return;
+        }
+      });
+
+      // Backdrop click closes modal
+      var backdrops = document.querySelectorAll('.modal-backdrop');
+      for (var b = 0; b < backdrops.length; b++) {
+        backdrops[b].addEventListener('click', function (e) {
+          if (e.target === this) this.classList.remove('open');
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          var openSheets = document.querySelectorAll('.modal-backdrop.open');
+          for (var i = 0; i < openSheets.length; i++) openSheets[i].classList.remove('open');
+        }
+      });
+
+      // Primary actions
+      document.getElementById('fabBtn').addEventListener('click', function () { openAddModal('manual'); });
+      document.getElementById('topAddBtn').addEventListener('click', function () { openAddModal('manual'); });
+      document.getElementById('openBalanceModalBtn').addEventListener('click', openQuickBalanceModal);
+      document.getElementById('homeEditLimitsBtn').addEventListener('click', openQuickBalanceModal);
+      document.getElementById('openSmsModalFromBackup').addEventListener('click', function () { openAddModal('sms'); });
+
+      document.getElementById('toggleEyeBtn').addEventListener('click', function () {
+        state.hideBalance = !state.hideBalance;
+        saveState();
+        renderAll();
+      });
+
+      // Inline SMS auto-parser
+      document.getElementById('inlineSmsInput').addEventListener('input', function () {
+        var parsed = parseBankMessage(this.value);
+        document.getElementById('inlineParsePreview').innerHTML =
+          parsed ? renderParsePreviewHtml(parsed, 'inlineSyncBalCheck') : '';
+      });
+
+      document.getElementById('inlineClearSmsBtn').addEventListener('click', function () {
+        document.getElementById('inlineSmsInput').value = '';
+        document.getElementById('inlineParsePreview').innerHTML = '';
+      });
+
+      document.getElementById('inlineLogSmsBtn').addEventListener('click', function () {
+        var input = document.getElementById('inlineSmsInput');
+        var parsed = parseBankMessage(input.value);
+        if (!parsed) {
+          showToast('No ₹, Rs. or INR amount detected', 'error');
+          return;
+        }
+        var chk = document.getElementById('inlineSyncBalCheck');
+        var syncBal = (parsed.avlBalance !== null && chk && chk.checked) ? parsed.avlBalance : null;
+        addTransaction(parsed, syncBal);
+        input.value = '';
+        document.getElementById('inlineParsePreview').innerHTML = '';
+        showToast('Logged ' + formatSignedINR(parsed.type, parsed.amount), 'success');
+      });
+
+      // Modal SMS auto-parser
+      document.getElementById('modalSmsInput').addEventListener('input', function () {
+        var parsed = parseBankMessage(this.value);
+        document.getElementById('modalParsePreview').innerHTML =
+          parsed ? renderParsePreviewHtml(parsed, 'modalSyncBalCheck') : '';
+      });
+
+      document.getElementById('modalApplyToFormBtn').addEventListener('click', function () {
+        var parsed = parseBankMessage(document.getElementById('modalSmsInput').value);
+        if (!parsed) {
+          showToast('Paste a bank SMS with ₹ amount first', 'error');
+          return;
+        }
+        document.getElementById('txnAmount').value = parsed.amount;
+        document.getElementById('txnNote').value = parsed.note;
+        document.getElementById('txnCategory').value = parsed.category;
+        document.getElementById('txnDate').value = parsed.date;
+        document.getElementById('txnTime').value = parsed.time;
+        setTxnType(parsed.type);
+        setModalMode('manual');
+      });
+
+      document.getElementById('modalSaveSmsBtn').addEventListener('click', function () {
+        var parsed = parseBankMessage(document.getElementById('modalSmsInput').value);
+        if (!parsed) {
+          showToast('No ₹, Rs. or INR amount detected', 'error');
+          return;
+        }
+        var chk = document.getElementById('modalSyncBalCheck');
+        var syncBal = (parsed.avlBalance !== null && chk && chk.checked) ? parsed.avlBalance : null;
+        addTransaction(parsed, syncBal);
+        closeModal('txnModal');
+        showToast('Logged ' + formatSignedINR(parsed.type, parsed.amount), 'success');
+      });
+
+      // Modal mode tabs & Debit/Credit toggle
+      var modeTabs = document.querySelectorAll('#modalModeTabs button');
+      for (var mt = 0; mt < modeTabs.length; mt++) {
+        modeTabs[mt].addEventListener('click', function () {
+          setModalMode(this.getAttribute('data-mode'));
+        });
+      }
+      document.getElementById('typeDebitBtn').addEventListener('click', function () { setTxnType('debit'); });
+      document.getElementById('typeCreditBtn').addEventListener('click', function () { setTxnType('credit'); });
+
+      // Manual Transaction Form Submit
+      document.getElementById('txnForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var amt = parseFloat(document.getElementById('txnAmount').value);
+        if (!isFinite(amt) || amt <= 0) {
+          showToast('Enter a valid amount greater than ₹0', 'error');
+          return;
+        }
+        var payload = {
+          type: ui.txnType,
+          amount: amt,
+          note: document.getElementById('txnNote').value,
+          category: document.getElementById('txnCategory').value,
+          date: document.getElementById('txnDate').value || todayISO(),
+          time: document.getElementById('txnTime').value || nowTimeStr()
+        };
+        var editId = document.getElementById('txnEditId').value;
+        if (editId) {
+          updateTransaction(editId, payload);
+          showToast('Transaction updated', 'success');
+        } else {
+          addTransaction(payload, null);
+          showToast('Saved ' + formatSignedINR(payload.type, payload.amount), 'success');
+        }
+        closeModal('txnModal');
+      });
+
+      document.getElementById('deleteTxnBtn').addEventListener('click', function () {
+        var editId = document.getElementById('txnEditId').value;
+        if (editId) {
+          deleteTransaction(editId);
+          closeModal('txnModal');
+          showToast('Transaction deleted', 'success');
+        }
+      });
+
+      // Quick & Full Limits Forms
+      function saveBalanceLimits(balVal, dailyVal, monthlyVal) {
+        if (!isFinite(balVal) || !isFinite(dailyVal) || dailyVal <= 0 || !isFinite(monthlyVal) || monthlyVal <= 0) {
+          showToast('Enter valid balance and limit amounts', 'error');
+          return false;
+        }
+        state.balance = round2(balVal);
+        state.dailyLimit = round2(dailyVal);
+        state.monthlyLimit = round2(monthlyVal);
+        saveState();
+        renderAll();
+        showToast('Balance & limits updated', 'success');
+        return true;
+      }
+
+      document.getElementById('quickLimitsForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ok = saveBalanceLimits(
+          parseFloat(document.getElementById('qBalance').value),
+          parseFloat(document.getElementById('qDailyLimit').value),
+          parseFloat(document.getElementById('qMonthlyLimit').value)
+        );
+        if (ok) closeModal('balanceModal');
+      });
+
+      document.getElementById('limitsForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        saveBalanceLimits(
+          parseFloat(document.getElementById('cfgBalance').value),
+          parseFloat(document.getElementById('cfgDailyLimit').value),
+          parseFloat(document.getElementById('cfgMonthlyLimit').value)
+        );
+      });
+
+      // Search
+      document.getElementById('passbookSearch').addEventListener('input', function () {
+        ui.search = this.value;
+        renderAll();
+      });
+
+      // Backup & Export
+      document.getElementById('exportJsonBtn').addEventListener('click', exportBackupJson);
+      document.getElementById('passbookExportCsvBtn').addEventListener('click', exportCsv);
+      document.getElementById('backupExportCsvBtn').addEventListener('click', exportCsv);
+
+      document.getElementById('copyJsonBtn').addEventListener('click', function () {
+        var payload = JSON.stringify(state, null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(payload).then(function () {
+            showToast('Backup JSON copied to clipboard', 'success');
+          }).catch(function () {
+            document.getElementById('pasteBackupInput').value = payload;
+            showToast('JSON placed in box below — copy manually', '');
+          });
+        } else {
+          document.getElementById('pasteBackupInput').value = payload;
+          showToast('JSON placed in box below — copy manually', '');
+        }
+      });
+
+      document.getElementById('importJsonBtn').addEventListener('click', function () {
+        document.getElementById('importFileInput').click();
+      });
+
+      document.getElementById('importFileInput').addEventListener('change', function () {
+        var file = this.files && this.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          importBackupFromString(ev.target.result);
+        };
+        reader.onerror = function () {
+          showToast('Could not read selected file', 'error');
+        };
+        reader.readAsText(file);
+        this.value = '';
+      });
+
+      document.getElementById('restorePastedBtn').addEventListener('click', function () {
+        var text = document.getElementById('pasteBackupInput').value.trim();
+        if (!text) {
+          showToast('Paste backup JSON first', 'error');
+          return;
+        }
+        if (importBackupFromString(text)) {
+          document.getElementById('pasteBackupInput').value = '';
+        }
+      });
+
+      // Reset
+      document.getElementById('openResetConfirmBtn').addEventListener('click', function () {
+        openModal('resetModal');
+      });
+
+      document.getElementById('confirmResetBtn').addEventListener('click', function () {
+        state = {
+          version: 1,
+          initialized: true,
+          balance: 0,
+          dailyLimit: state.dailyLimit,
+          monthlyLimit: state.monthlyLimit,
+          hideBalance: false,
+          transactions: []
+        };
+        saveState();
+        renderAll();
+        closeModal('resetModal');
+        showToast('All data cleared. Balance reset to ₹0', 'success');
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Kotak811 Tracker",
+  "description": "Offline-ready Kotak811-style personal expense, balance, daily/monthly limit tracker, SMS/UPI auto-parser, and day-by-day passbook packaged with Capacitor for Android APK builds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
